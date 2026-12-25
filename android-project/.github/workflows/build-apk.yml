@@ -44,7 +44,21 @@ jobs:
           validate-wrappers: false
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --stacktrace --no-daemon
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug --stacktrace --no-daemon 2>&1 | tee /tmp/gradle-build.log
+
+      - name: Show build error summary
+        if: failure()
+        run: |
+          echo "### Gradle Build Error Details" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          if [ -f /tmp/gradle-build.log ]; then
+            grep -E "e: |ERROR:|FAILURE:|Caused by:|Execution failed|Unresolved reference|Type mismatch|What went wrong|AAPT" -A 3 /tmp/gradle-build.log | tail -n 100 >> "$GITHUB_STEP_SUMMARY" || tail -n 100 /tmp/gradle-build.log >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Build failed before Gradle ran." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: List generated APKs
         run: ls -lh app/build/outputs/apk/debug/
