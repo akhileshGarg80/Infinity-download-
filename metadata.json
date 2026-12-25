@@ -1,0 +1,6 @@
+{
+  "name": "Turbo Saver",
+  "description": "Complete native Kotlin Android universal media downloader project featuring yt-dlp, FFmpeg, foreground download service, WebView cookie login, GitHub Actions APK builder, and interactive UI studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

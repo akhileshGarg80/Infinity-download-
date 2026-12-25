@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Turbo Saver</string>
+    <string name="share_label">Download with Turbo Saver</string>
+    <string name="login_activity_title">Browser Sign-In &amp; Cookies</string>
+    <string name="channel_downloads_name">Active Downloads</string>
+    <string name="channel_downloads_desc">Live progress and controls for background media downloads</string>
+    <string name="channel_completed_name">Completed Downloads</string>
+    <string name="channel_completed_desc">Notifications when saved media finishes downloading</string>
+</resources>

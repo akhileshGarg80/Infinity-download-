@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Downward arrow / turbo chevron -->
+    <path
+        android:fillColor="#0EA5E9"
+        android:pathData="M54,28 L54,60 M40,48 L54,62 L68,48"
+        android:strokeColor="#0EA5E9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="7" />
+    <!-- Storage tray arc -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34,68 L34,72 C34,75.3 36.7,78 40,78 L68,78 C71.3,78 74,75.3 74,72 L74,68"
+        android:strokeColor="#F1F5F9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6" />
+</vector>
