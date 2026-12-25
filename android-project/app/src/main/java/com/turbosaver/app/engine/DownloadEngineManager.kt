@@ -16,6 +16,7 @@ import com.yausername.aria2c.Aria2c
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
+import com.yausername.youtubedl_android.mapper.VideoInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -171,7 +172,7 @@ class DownloadEngineManager(
                 }
             }
 
-            val runWithCookie = suspend { cookieFile: File? ->
+            val runWithCookie: suspend (File?) -> VideoInfo = { cookieFile ->
                 val request = YoutubeDLRequest(cleanUrl).apply {
                     addOption("--no-playlist")
                     addOption("--no-warnings")
@@ -188,18 +189,18 @@ class DownloadEngineManager(
                 runWithCookie(null)
             }
 
-            val heightsAvailable = info.formats
-                ?.mapNotNull { it.height }
-                ?.filter { it > 0 }
-                ?.toSet()
-                .orEmpty()
+            val formats = info.formats.orEmpty()
+            val heightsAvailable = formats
+                .map { it.height }
+                .filter { it > 0 }
+                .toSet()
 
             val videoOptions = listOf(1080, 720, 480, 360)
                 .filter { target -> heightsAvailable.isEmpty() || heightsAvailable.any { it >= target } }
                 .map { height ->
-                    val matchingSize = info.formats
-                        ?.filter { (it.height ?: 0) in (height - 80)..(height + 20) }
-                        ?.maxOfOrNull { it.fileSize }
+                    val matchingSize = formats
+                        .filter { it.height in (height - 80)..(height + 20) }
+                        .maxOfOrNull { it.fileSize }
                         ?.takeIf { it > 0L }
                     MediaFormatOption(
                         id = "video_$height",
