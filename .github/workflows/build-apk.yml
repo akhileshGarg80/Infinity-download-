@@ -28,8 +28,14 @@ jobs:
           elif [ -f "settings.gradle.kts" ]; then
             echo "dir=." >> "$GITHUB_OUTPUT"
           else
-            echo "Error: Could not find settings.gradle.kts" >&2
-            exit 1
+            FOUND="$(find . -maxdepth 3 -name 'settings.gradle.kts' -print -quit)"
+            if [ -n "$FOUND" ]; then
+              echo "dir=$(dirname "$FOUND")" >> "$GITHUB_OUTPUT"
+            else
+              echo "Error: Could not find settings.gradle.kts in repository" >&2
+              ls -la
+              exit 1
+            fi
           fi
 
       - name: Set up JDK 17
@@ -39,12 +45,16 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
-      - name: Install Android SDK components
+      - name: Configure local.properties
+        working-directory: ${{ steps.project.outputs.dir }}
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "Using Android SDK at: $SDK_DIR"
+          printf 'sdk.dir=%s\n' "$SDK_DIR" > local.properties
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
