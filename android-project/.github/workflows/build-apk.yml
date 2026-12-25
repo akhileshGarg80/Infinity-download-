@@ -2,10 +2,13 @@ name: Build Turbo Saver APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ "**" ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ "**" ]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-debug-apk:
@@ -28,12 +31,14 @@ jobs:
 
       - name: Install Android SDK components
         run: |
+          yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+          validate-wrappers: false
 
       - name: Build Debug APK
         run: gradle :app:assembleDebug --stacktrace --no-daemon
